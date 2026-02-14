@@ -8,13 +8,14 @@
         body {
             background:#0f0c29;
             background:linear-gradient(to top,#24243e,#302b63,#0f0c29);
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             text-align: center; 
             color: white;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
             position: relative;
         }
 
@@ -115,4 +116,5 @@
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
+
         }
