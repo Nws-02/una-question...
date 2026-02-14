@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín? 🩵</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <canvas id="stars"></canvas>
+    
+    <div class="card" id="preguntaCard">
+        <h2>¿Quieres ser mi💘</h2>
+        <h1>San Valentín?</h1>
+        <div class="buttons">
+            <button onclick="aceptar()">Sí 🩵</button>
+            <button id="noBtn" onmouseenter="moverBoton()">No 😢</button>
+        </div>
+    </div>
+
+    
+    <div class="card hidden" id="amorCard">
+        <h1>Feliz San Valentín, My loverr 🩵</h1>
+        <p>
+           Holaaa my Girl 🩵
+            Solo quería recordarte lo muchísimo que te amo.
+            Aunque no lo demuestre tanto, me hubiera encantado 
+            estar un ratito contigo, pero quiero que sepas que siempre 
+            estás en una parte de mi cabeza todo el dia y obvio de mi corazóncito tmb, 
+            sin importar la distancia ni aunque no hablemos mucho.
+            te amo muchísimo y significas mucho para mi y lo digo con total sinceridad,
+            Gracias por existir y por hacer mas feli my live. Te amo más de lo que las palabras pueden explicar.
+            .
+        </p>
+        <button onclick="mostrarMensaje()">Haz clic aquí 💌</button>
+        <p id="mensaje" style="margin-top:20px; display:none; font-weight:600;">
+            I Love you mi bella, Linda, Preciosa, intejilente, Bonita y Hermosa Rocíoo
+            jsajas sorry fue mucho verdad pero si, eso es lo que pienso de ti.. 💖
+        </p>
+    </div>
+
+    <audio id="musica" src="Lovers Rock - TV Girl.mp3" loop></audio>
+
+
+
+
+
+    <script>
+        
+        const canvas=document.getElementById("stars");
+        const ctx=canvas.getContext("2d");
+        canvas.width=window.innerWidth;
+        canvas.height=window.innerHeight;
+
+        let estrellas=[];
+        for(let i=0;i<150;i++){
+            estrellas.push({
+                x:Math.random()*canvas.width,
+                y:Math.random()*canvas.height,
+                r:Math.random()*2,
+                d:Math.random()*0.5
+            });
+        }
+        function dibujarEstrellas(){
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            ctx.fillStyle="white";
+            estrellas.forEach(e=>{
+                ctx.beginPath();
+                ctx.arc(e.x,e.y,e.r,0,Math.PI*2);
+                ctx.fill();
+                e.y+=e.d;
+                if(e.y>canvas.height){
+                    e.y=0;
+                    e.x=Math.random()*canvas.width;
+                }
+            });
+            requestAnimationFrame(dibujarEstrellas);
+        }
+        dibujarEstrellas();
+
+        window.addEventListener("resize",()=>{
+            canvas.width=window.innerWidth;
+            canvas.height=window.innerHeight;
+});
+
+
+        const musica = document.getElementById("musica");
+        musica.volume = 0;
+        musica.play();
+
+        let fade = setInterval(() => {
+            if (musica.volume < 0.4) {
+                musica.volume += 0.5;
+            } else {
+                clearInterval(fade);
+            }
+        }, 200);
+
+
+
+
+        let escalaNo = 1;
+
+       function aceptar() {
+            document.getElementById('preguntaCard').classList.add('hidden');
+            document.getElementById('amorCard').classList.remove('hidden');
+
+            explosionCorazones();
+
+            const musica = document.getElementById("musica");
+                musica.volume = 0.02; 
+                musica.play();
+        }
+
+        function moverBoton() {
+            const boton = document.getElementById('noBtn');
+            if (!boton) return;
+
+            
+            if (escalaNo > 0.6) {
+                escalaNo -= 0.05;
+                boton.style.fontSize = (16 * escalaNo) + "px";
+                boton.style.padding = (10 * escalaNo) + "px " + (20 * escalaNo) + "px";
+            }
+
+            
+            boton.style.position = "absolute";
+
+            const anchoVentana = document.documentElement.clientWidth;
+            const altoVentana = document.documentElement.clientHeight;
+
+            const anchoBoton = boton.offsetWidth;
+            const altoBoton = boton.offsetHeight;
+
+            const limiteX = anchoVentana - anchoBoton;
+            const limiteY = altoVentana - altoBoton;
+
+            const nuevoX = Math.floor(Math.random() * limiteX);
+            const nuevoY = Math.floor(Math.random() * limiteY);
+
+            boton.style.left = nuevoX + "px";
+            boton.style.top = nuevoY + "px";
+        }
+
+
+        
+
+
+
+        function mostrarMensaje() {
+            document.getElementById('mensaje').style.display = 'block';
+        }
+
+        function explosionCorazones() {
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('explosion-heart');
+                heart.innerHTML = '💖';
+
+                const x = (Math.random() - 0.5) * 600 + 'px';
+                const y = (Math.random() - 0.5) * 600 + 'px';
+
+                heart.style.setProperty('--x', x);
+                heart.style.setProperty('--y', y);
+
+                heart.style.left = '50%';
+                heart.style.top = '50%';
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 1000);
+            }
+        }
+
+        function crearCorazon() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(crearCorazon, 500);
+    </script>
+
+</body>
+</html>
